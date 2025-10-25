@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Tablas de multiplicar</title>
+<style>
+  table, th, td {
+    border: 1px solid black;
+    border-collapse: collapse;
+  }
+  th, td {
+    padding: 5px;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<h1>Tabla de multiplicar</h1>
+<p>Introduce el número para el que quieres generar la tabla:</p>
+<input type="number" id="numeroBase" value="5">
+<button onclick="generarTabla()">Generar Tabla</button>
+
+<div id="tablaMultiplicar">
+  </div>
+
+<script>
+function generarTabla() {
+  var numeroBase = parseInt(document.getElementById('numeroBase').value);
+  var tablaHTML = "<table>";
+  
+  for (var i = 1; i <= 10; i++) {
+    var resultado = numeroBase * i;
+    tablaHTML += "<tr>";
+    tablaHTML += "<td>" + numeroBase + "</td>";
+    tablaHTML += "<td>x</td>";
+    tablaHTML += "<td>" + i + "</td>";
+    tablaHTML += "<td>=</td>";
+    tablaHTML += "<td>" + resultado + "</td>";
+    tablaHTML += "</tr>";
+  }
+  
+  tablaHTML += "</table>";
+  document.getElementById('tablaMultiplicar').innerHTML = tablaHTML;
+}
+</script>
+
+</body>
+</html>
